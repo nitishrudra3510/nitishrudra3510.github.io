@@ -1,0 +1,79 @@
+/* Futuristic 3D layer — restrained depth, dark glass, and accessible motion. */
+:root {
+  --fx-accent: #65f5cf;
+  --fx-accent-2: #8c9bff;
+  --fx-surface: rgba(12, 19, 29, .78);
+  --fx-border: rgba(133, 245, 215, .2);
+}
+html { scroll-behavior: smooth; }
+body {
+  background-color: #050810;
+  background-image:
+    radial-gradient(ellipse at 12% 12%, rgba(33, 100, 112, .12), transparent 34%),
+    radial-gradient(ellipse at 88% 36%, rgba(75, 73, 150, .10), transparent 32%);
+}
+.cinematic-hero {
+  isolation: isolate;
+  perspective: 1200px;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(38, 115, 115, .14), transparent 42%),
+    linear-gradient(180deg, #070b13 0%, #050810 100%);
+}
+.cinematic-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .22;
+  background-image: linear-gradient(rgba(111, 227, 214, .11) 1px, transparent 1px), linear-gradient(90deg, rgba(111, 227, 214, .11) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: linear-gradient(transparent 3%, #000 30%, #000 72%, transparent 100%);
+  transform: perspective(650px) rotateX(58deg) scale(1.55) translateY(18%);
+  transform-origin: center bottom;
+}
+.hero-core {
+  transform-style: preserve-3d;
+  border-color: rgba(101, 245, 207, .45);
+  background: radial-gradient(circle at 35% 28%, rgba(101,245,207,.2), rgba(10,18,27,.94) 68%);
+  box-shadow: 0 0 0 12px rgba(101,245,207,.025), 0 24px 90px rgba(0,0,0,.45), 0 0 70px rgba(101,245,207,.10), inset 0 1px rgba(255,255,255,.12);
+}
+.core-monogram { text-shadow: 0 8px 32px rgba(101,245,207,.22); transform: translateZ(24px); }
+.core-ring { box-shadow: 0 0 24px rgba(101,245,207,.08); }
+.hero-orbit { filter: drop-shadow(0 0 10px rgba(101,245,207,.08)); }
+.project-card, .principle-card, .skill-group, .timeline-body, .resume-panel, .education-card, .contact-method, .contact-form-panel {
+  background-color: var(--fx-surface);
+  border-color: var(--fx-border);
+  box-shadow: 0 18px 55px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.035);
+  backdrop-filter: blur(14px);
+}
+.project-card { transform-style: preserve-3d; will-change: transform; }
+.project-art { transform: translateZ(0); }
+.project-content { position: relative; z-index: 1; }
+.project-card:hover .project-art { filter: saturate(1.12) contrast(1.03); }
+.project-detail-trigger, .magnetic-primary, .nav-cta, .button-primary {
+  box-shadow: 0 8px 28px rgba(101,245,207,.12);
+}
+.project-detail-trigger:hover, .magnetic-primary:hover, .nav-cta:hover, .button-primary:hover {
+  box-shadow: 0 10px 34px rgba(101,245,207,.2);
+}
+.section-heading h2, .cinematic-name { text-wrap: balance; }
+.reveal { transition-property: opacity, transform, filter; }
+@media (hover: hover) and (pointer: fine) {
+  .principle-card, .skill-group, .timeline-body, .resume-option, .education-card, .contact-method {
+    transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+  }
+  .principle-card:hover, .resume-option:hover, .education-card:hover, .contact-method:hover {
+    transform: translateY(-4px);
+    border-color: rgba(101,245,207,.42);
+    box-shadow: 0 22px 55px rgba(0,0,0,.28), 0 0 28px rgba(101,245,207,.045);
+  }
+}
+@media (max-width: 760px) {
+  .cinematic-hero::before { opacity: .12; background-size: 42px 42px; }
+  .project-card { will-change: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .project-card, .principle-card, .resume-option, .education-card, .contact-method { transition: none !important; }
+}

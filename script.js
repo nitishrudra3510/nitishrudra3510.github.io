@@ -266,6 +266,43 @@
     });
   }
 
+  // Subtle 3D project-card tilt + cursor-following light on desktop; no motion on touch/reduced-motion.
+  const canTilt = matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (canTilt) {
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('pointermove', event => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        const rotateY = (x - 0.5) * 5.5;
+        const rotateX = (0.5 - y) * 4.5;
+        card.style.setProperty('--spot-x', `${Math.round(x * 100)}%`);
+        card.style.setProperty('--spot-y', `${Math.round(y * 100)}%`);
+        card.style.transform = `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+        card.style.setProperty('--spot-x', '50%');
+        card.style.setProperty('--spot-y', '50%');
+      });
+    });
+  }
+
+  // Interactive hero object: restrained pointer parallax, with reduced-motion and touch safeguards.
+  const heroCore = document.querySelector('.hero-core');
+  if (heroCore && matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const hero = document.querySelector('.cinematic-hero');
+    hero?.addEventListener('pointermove', event => {
+      const rect = hero.getBoundingClientRect();
+      const nx = (event.clientX - rect.left) / rect.width - .5;
+      const ny = (event.clientY - rect.top) / rect.height - .5;
+      heroCore.style.setProperty('--tilt-x', `${(ny * -7).toFixed(2)}deg`);
+      heroCore.style.setProperty('--tilt-y', `${(nx * 9).toFixed(2)}deg`);
+      heroCore.style.transform = `translateY(-50%) perspective(900px) rotateX(${(ny * -5).toFixed(2)}deg) rotateY(${(nx * 7).toFixed(2)}deg)`;
+    }, { passive: true });
+    hero?.addEventListener('pointerleave', () => { heroCore.style.transform = ''; });
+  }
+
   // Word-level entrance animation is CSS-driven; this class marks the hero as ready.
   document.documentElement.classList.add('portfolio-ready');
 })();
