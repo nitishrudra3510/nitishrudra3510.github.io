@@ -189,3 +189,10 @@
   .rt-art-orbit,.rt-float-tag,.rt-card-face::before { animation: none !important; }
   .rt-mini-card,.rt-door-face,.rt-holo-card { transition: none !important; }
 }
+
+/* Stack the wide project card on tablets and phones */
+@media (max-width: 900px) {
+  .project-grid .project-featured.smartsupport-card { grid-column: span 1; grid-template-columns: minmax(0, 1fr); }
+  .project-grid .smartsupport-card .project-art { min-height: 330px; border-right: 0; border-bottom: 1px solid rgba(155, 210, 174, .12); }
+  .smartsupport-card .project-actions { flex-wrap: wrap; row-gap: 12px; }
+}

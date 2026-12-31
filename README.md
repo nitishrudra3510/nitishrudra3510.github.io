@@ -13,7 +13,7 @@ A responsive personal portfolio for software development and applied AI/ML proje
 ## Publish
 Commit the contents of this folder to the root of the `nitishrudra3510.github.io` repository. In GitHub, open **Settings → Pages** and publish from `main` / root (or use the included Actions workflow).
 
-The contact form opens a pre-filled email draft; it does not send mail through a backend. Project descriptions are deliberately conservative and do not claim unverified production metrics. SmartSupport AI is marked as under development in its case study.
+The contact form opens a pre-filled email draft; it does not send mail through a backend. Project descriptions cover only what is in each repository.
 
 ## Interactive reference-inspired experience
 - Editorial hero layout with an original floating profile card and desktop pointer tilt.

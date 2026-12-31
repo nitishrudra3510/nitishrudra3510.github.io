@@ -1,58 +1,167 @@
 const projects = {
-  smartsupport: {
-    number:'02 — 05', eyebrow:'FULL-STACK · AI-ASSISTED SUPPORT · RAG', title:'SmartSupport AI', mark:'S+', caption:'SUPPORT / KNOWLEDGE / AI', focus:'Support workflows + RAG', approach:'React · FastAPI · PostgreSQL', status:'Under development',
-    summary:'A customer-support and developer-assistance platform combining ticket workflows with AI-assisted classification, summaries, suggested replies, and documentation-grounded retrieval.',
-    overview:'SmartSupport AI is designed to bring support workflows and knowledge assistance into one product. Its public README describes ticket management, role-based access, AI-assisted ticket workflows, and a retrieval-augmented assistant that references source documentation. The repository currently marks the project as under development.',
-    problem:'Support teams need a consistent way to track incoming issues and find relevant documentation while helping customers and developers troubleshoot problems. The product explores a workflow where ticket context and knowledge retrieval can support faster, more consistent responses.',
-    features:['Ticket workflow for creating, assigning, prioritizing, tracking, and resolving support requests','Role-based access for customers, support agents, and administrators','LLM-assisted ticket classification, conversation summaries, and suggested replies','RAG-based FAQ and documentation retrieval with source references','Developer troubleshooting assistance grounded in documentation'],
-    implementation:'The repository README lists React, Vite, TypeScript, Python/FastAPI, PostgreSQL with pgvector, LLM/RAG, Docker, GitHub Actions, and Coolify. Redis and rate limiting are not listed in the current README, so they are not presented as confirmed features here.',
-    evidence:'The repository states that development is ongoing and that features, setup instructions, screenshots, and deployment details may change. No production deployment or performance metrics are claimed. A useful next step is to document a repeatable local setup and add automated tests for core ticket and retrieval workflows.',
-    tags:['React','Vite','TypeScript','FastAPI','PostgreSQL','pgvector','RAG','Docker','GitHub Actions','Coolify'], repo:'https://github.com/nitishrudra3510/smartsupport-ai'
+  "tickets": {
+    "number": "01 — 05",
+    "eyebrow": "FULL-STACK · LIVE PROJECT",
+    "title": "Event Ticket Booking",
+    "mark": "QR",
+    "caption": "EVENTS / SEATS / TICKETS",
+    "focus": "Safe seat booking",
+    "approach": "React · Node.js · PostgreSQL",
+    "status": "Live demo",
+    "summary": "A web app for finding events, booking seats, and cancelling tickets, with a separate admin area.",
+    "overview": "Visitors can search events by name, venue, category, date, and price. Signed-in users book seats, see their bookings, and cancel them. Admins create events, add seats, and review refunds.",
+    "problem": "When many people want the last seat, a simple booking app can sell it twice. It must also give the seat back if someone never finishes paying.",
+    "features": [
+      "Search by name, venue, category, date range, and price",
+      "Bookings and cancellations run in database transactions, which prevents overselling",
+      "Unpaid seats are released after 15 minutes",
+      "Every seat gets its own QR ticket that works once",
+      "Separate user and admin access with JWT sign-in"
+    ],
+    "implementation": "The React and TypeScript front end talks to an Express API. Prisma manages the PostgreSQL database. The server works out each price itself and never trusts a price sent by the browser.",
+    "evidence": "The app is deployed on Render, and its test report records over 240 passing backend tests. Razorpay payments and real email delivery still need to be tested with live test accounts, so those come next.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Prisma",
+      "Jest",
+      "Tailwind CSS"
+    ],
+    "repo": "https://github.com/nitishrudra3510/event-ticket-booking-system",
+    "demo": "https://event-ticket-booking-frontend-0ikl.onrender.com/"
   },
-  resume: {
-    number:'01 — 05', eyebrow:'FULL-STACK · GENERATIVE AI', title:'AI Resume Builder', mark:'CV', caption:'RESUME / CONTENT STUDIO', focus:'Resume creation workflow', approach:'React · Node.js · MongoDB', status:'Repository-led review',
-    summary:'A resume creation application exploring a guided interface for writing and organizing professional content, with AI-assisted summaries and bullet points.',
-    overview:'AI Resume Builder focuses on making resume drafting more structured. The project combines a React interface with a Node.js and Express backend and uses the Gemini API for AI-assisted writing workflows.',
-    problem:'Writing and refining resume content can be repetitive. A guided tool can help users organize their experience and draft clearer wording while leaving the final review and factual accuracy with the user.',
-    features:['React-based user interface for resume content','Node.js and Express backend integration','MongoDB listed as the persistence layer','Gemini API integration for AI-assisted writing'],
-    implementation:'The stated stack includes React, Node.js, Express, MongoDB, and Google Gemini API. Review the current source and README to confirm the exact authentication, validation, and persistence behavior before describing those details as implemented.',
-    evidence:'The repository is the source of truth for current features. Useful improvements to consider include end-to-end tests, validation for incomplete inputs, and clear controls for reviewing AI-generated suggestions before using them.',
-    tags:['React','Node.js','Express','MongoDB','Gemini API'], repo:'https://github.com/nitishrudra3510/Ai-Resume-Builder'
+  "atlas": {
+    "number": "02 — 05",
+    "eyebrow": "FULL-STACK · DATA PLATFORM",
+    "title": "Project Atlas",
+    "mark": "ATL",
+    "caption": "COMPANIES / SOURCES / EVIDENCE",
+    "focus": "Company research",
+    "approach": "React · Express · PostgreSQL",
+    "status": "Runs locally",
+    "summary": "A searchable directory of researched companies that shows where each piece of information came from.",
+    "overview": "People can search, filter, and sort companies, browse by industry, and open a profile with facts, locations, and sources. Admins edit records, review sources, and import new companies.",
+    "problem": "Company research often ends up in scattered spreadsheets. It becomes hard to find a company, avoid duplicates, or check where a fact came from.",
+    "features": [
+      "Search with combined filters, sorting, and paging",
+      "Company profiles with sources and verification status",
+      "Industry pages with company counts",
+      "Import from CSV, XLSX, and JSON with a preview",
+      "Duplicate checks before anything is saved"
+    ],
+    "implementation": "A React and TypeScript app uses a typed Express API. PostgreSQL holds all of the live data, and Zod is part of the backend toolkit for checking input.",
+    "evidence": "The repository includes backend and frontend tests, a Playwright test setup, and an API guide. A public demo with sample data is the next step.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Express",
+      "PostgreSQL",
+      "Zod",
+      "Vitest",
+      "Playwright"
+    ],
+    "repo": "https://github.com/nitishrudra3510/project-atlas"
   },
-  sql: {
-    number:'03 — 05', eyebrow:'FULL-STACK · DEVELOPER TOOL', title:'CipherSQLStudio', mark:'SQL', caption:'QUERY / LEARN / ITERATE', focus:'Interactive SQL learning', approach:'React · Node.js · SQL', status:'Repository-led review',
-    summary:'An interactive SQL learning platform concept built around query practice, execution feedback, and AI-assisted explanations where implemented.',
-    overview:'CipherSQLStudio is designed around learning by doing: practice query logic, inspect results, and build understanding through feedback. The project emphasizes a hands-on learning experience rather than a static SQL reference.',
-    problem:'SQL concepts become easier to internalize when learners can try queries and see how changes affect results. The challenge is pairing an approachable learning interface with safe and predictable query handling.',
-    features:['Interactive learning experience built around query practice','Frontend and backend organization for a web application','Query execution and result presentation as described for the project','AI-assisted hints where supported by the current implementation'],
-    implementation:'The project materials describe React, Node.js, PostgreSQL, MongoDB, and the OpenAI API. Query execution should use strict input validation, least-privilege database access, and suitable timeouts. Verify current repository code before making security or feature guarantees.',
-    evidence:'Confirm supported SQL operations and the current setup steps in the repository. Potential next steps include isolated query execution, repeatable test fixtures, query timeouts, and clear explanations for invalid queries.',
-    tags:['React','Node.js','PostgreSQL','MongoDB','OpenAI API'], repo:'https://github.com/nitishrudra3510/CipherSQLStudio-Interactive-SQL-Learning-Platform'
+  "sql": {
+    "number": "03 — 05",
+    "eyebrow": "FULL-STACK · DEVELOPER TOOL",
+    "title": "CipherSQLStudio",
+    "mark": "SQL",
+    "caption": "QUERY / LEARN / ITERATE",
+    "focus": "Learning SQL by doing",
+    "approach": "React · Node.js · PostgreSQL",
+    "status": "Runs locally",
+    "summary": "A place to practise SQL, see results straight away, and get hints without being given the answer.",
+    "overview": "Learners choose an assignment, write a query, and see the result. If they are stuck, they can ask for a hint that points them in the right direction.",
+    "problem": "SQL is easier to learn by running real queries. But letting people run their own queries on a database is risky unless it is controlled.",
+    "features": [
+      "Assignments with different difficulty levels",
+      "Only SELECT queries are accepted",
+      "Each user gets a separate PostgreSQL schema",
+      "Hints from the OpenAI API that avoid giving the full answer"
+    ],
+    "implementation": "The Express backend is split into routes, controllers, and services. PostgreSQL runs the practice queries, and MongoDB stores the assignments.",
+    "evidence": "The repository includes setup guides for running it locally. Automated tests and a time limit on slow queries are the next improvements.",
+    "tags": [
+      "React",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "MongoDB",
+      "OpenAI API"
+    ],
+    "repo": "https://github.com/nitishrudra3510/CipherSQLStudio-Interactive-SQL-Learning-Platform"
   },
-  grocery: {
-    number:'04 — 05', eyebrow:'SOFTWARE DEVELOPMENT · DATABASES', title:'Grocery Inventory & Orders', mark:'INV', caption:'STOCK / ORDERS / DATA', focus:'Inventory + order workflows', approach:'Python · Flask · MySQL', status:'Repository-led review',
-    summary:'A Flask-based inventory and order management application focused on product records, validation, price calculations, and database-backed workflows.',
-    overview:'This project explores common operational workflows: maintaining a product catalog, validating input, and managing order-related information through a web interface backed by a relational database.',
-    problem:'Inventory and order workflows depend on consistent product data, valid quantities, correct totals, and traceable records. A database-backed application helps structure these tasks in one place.',
-    features:['Product create, read, update, and delete workflows','Form and input validation','MySQL-backed data persistence','Order processing and price calculations as described for the project'],
-    implementation:'The stated stack includes Python, Flask, MySQL, JavaScript, and Bootstrap. Confirm exact transaction handling, tests, and setup instructions against the current repository before presenting them as implemented guarantees.',
-    evidence:'Useful next steps include integration tests for invalid quantities, boundary cases around order totals, and clear database setup instructions. The repository should be used to verify current functionality.',
-    tags:['Python','Flask','MySQL','JavaScript','Bootstrap'], repo:'https://github.com/nitishrudra3510/Grocery_Full_stack_web_app'
+  "resume": {
+    "number": "04 — 05",
+    "eyebrow": "FULL-STACK · WEB APP",
+    "title": "Resume Builder",
+    "mark": "CV",
+    "caption": "EDIT / PREVIEW / SAVE",
+    "focus": "Resume editing",
+    "approach": "JavaScript · Node.js · MongoDB",
+    "status": "Runs locally",
+    "summary": "A web app for writing a resume with a live preview and saving it to an account.",
+    "overview": "Users sign up, create a resume, fill in each section, and see the finished page as they type. They can come back later to edit or delete it.",
+    "problem": "Editing a resume in a document often breaks the layout. Keeping the content separate from the design makes changes easier.",
+    "features": [
+      "Live preview while editing",
+      "Create, update, and delete saved resumes",
+      "Sign-in with JWT and hashed passwords",
+      "Docker Compose setup for the backend and database"
+    ],
+    "implementation": "The front end uses plain JavaScript. An Express API stores users and resumes in MongoDB, and checks the user before every resume request.",
+    "evidence": "The editor, accounts, and saved resumes are in the repository today. AI writing suggestions are not part of the app yet.",
+    "tags": [
+      "JavaScript",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "JWT",
+      "Docker"
+    ],
+    "repo": "https://github.com/nitishrudra3510/Ai-Resume-Builder"
   },
-  fraud: {
-    number:'05 — 05', eyebrow:'AI/ML ENGINEERING · MULTI-AGENT SYSTEM', title:'Multi-Agent Fraud Detection', mark:'AI', caption:'SIGNALS / RISK / REVIEW', focus:'Risk analysis concept', approach:'Python · ML · Streamlit', status:'Repository not confirmed',
-    summary:'An AI/ML project concept described in the resume that explores behavioral signals, anomaly detection, risk scoring, and an audit-oriented dashboard.',
-    overview:'Fraud Shield explores how multiple signals and model-based analysis can support risk review. This case study is intentionally conservative because a direct public repository for this specific project has not been confirmed.',
-    problem:'A single indicator may not capture the full context of a suspicious event. Combining signals can help organize risk review, but model outputs require validation and should not be treated as definitive decisions without evidence.',
-    features:['Behavioral feature processing as described in project materials','Anomaly detection and risk scoring concepts','Model evaluation and inference constraints','Dashboard-oriented review workflow described in the resume'],
-    implementation:'The resume mentions Python, PyTorch, TensorFlow, scikit-learn, ONNX, TensorFlow Lite, and Streamlit. These details should be checked against the actual implementation before publication; this page does not claim verified production behavior.',
-    evidence:'The current card links to the GitHub profile rather than a confirmed project repository. Replace it with the direct repository when available. Do not treat prototype results as production performance or claim metrics that have not been documented.',
-    tags:['Python','PyTorch','TensorFlow','scikit-learn','ONNX','TensorFlow Lite','Streamlit'], repo:'https://github.com/nitishrudra3510'
+  "fraud": {
+    "number": "05 — 05",
+    "eyebrow": "MACHINE LEARNING · ON-DEVICE",
+    "title": "On-Device Fraud Detection",
+    "mark": "AI",
+    "caption": "SIGNALS / RISK / REVIEW",
+    "focus": "Behaviour-based risk",
+    "approach": "Python · TensorFlow · Streamlit",
+    "status": "Prototype",
+    "summary": "A prototype that spots unusual behaviour on a device and turns it into one risk score.",
+    "overview": "Separate agents look at typing, app use, and movement. A decision step combines their results into a risk score, which is shown on a Streamlit dashboard.",
+    "problem": "Many fraud checks send personal behaviour data to a server. Checking it on the device can keep that data private and give a faster answer.",
+    "features": [
+      "One-Class SVM, Isolation Forest, and autoencoder models",
+      "CNN and LSTM models for movement data",
+      "Models converted to TensorFlow Lite",
+      "Streamlit dashboard for reviewing results"
+    ],
+    "implementation": "The models are written in Python with TensorFlow and scikit-learn. The neural network models are converted to TensorFlow Lite so that they are small enough for a device.",
+    "evidence": "The repository includes a synthetic data generator for testing. Results on made-up data do not prove real-world accuracy, so testing on real behaviour data is the next step.",
+    "tags": [
+      "Python",
+      "TensorFlow",
+      "scikit-learn",
+      "TensorFlow Lite",
+      "Streamlit"
+    ],
+    "repo": "https://github.com/nitishrudra3510/OnDevice-Fraud-Detection"
   }
 };
 const params = new URLSearchParams(location.search);
-const key = params.get('project') || 'smartsupport';
-const project = projects[key] || projects.smartsupport;
+const requested = params.get('project');
+const key = Object.hasOwn(projects, requested) ? requested : 'tickets';
+const project = projects[key];
+const demoLink = document.getElementById('caseDemo');
+if (demoLink && project.demo) { demoLink.href = project.demo; demoLink.hidden = false; }
 const set = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
 set('caseEyebrow', project.eyebrow); set('caseNumber', project.number); set('caseTitle', project.title); set('caseSummary', project.summary); set('caseVisualMark', project.mark); set('visualCaption', project.caption); set('caseFocus', project.focus); set('caseApproach', project.approach); set('caseStatus', project.status); set('caseOverview', project.overview); set('caseProblem', project.problem); set('caseImplementation', project.implementation); set('caseEvidence', project.evidence); set('stackCount', `${String(project.tags.length).padStart(2,'0')} ITEMS`);
 document.title = `${project.title} — Case Study | Nitish Kumar`;
