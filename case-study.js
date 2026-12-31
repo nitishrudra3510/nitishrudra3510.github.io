@@ -41,7 +41,7 @@ const projects = {
     "caption": "COMPANIES / SOURCES / EVIDENCE",
     "focus": "Company research",
     "approach": "React · Express · PostgreSQL",
-    "status": "Runs locally",
+    "status": "Live demo",
     "summary": "A searchable directory of researched companies that shows where each piece of information came from.",
     "overview": "People can search, filter, and sort companies, browse by industry, and open a profile with facts, locations, and sources. Admins edit records, review sources, and import new companies.",
     "problem": "Company research often ends up in scattered spreadsheets. It becomes hard to find a company, avoid duplicates, or check where a fact came from.",
@@ -53,7 +53,7 @@ const projects = {
       "Duplicate checks before anything is saved"
     ],
     "implementation": "A React and TypeScript app uses a typed Express API. PostgreSQL holds all of the live data, and Zod is part of the backend toolkit for checking input.",
-    "evidence": "The repository includes backend and frontend tests, a Playwright test setup, and an API guide. A public demo with sample data is the next step.",
+    "evidence": "The repository includes backend and frontend tests, a Playwright test setup, and an API guide. The live demo holds 1,001 companies.",
     "tags": [
       "React",
       "TypeScript",
@@ -64,7 +64,8 @@ const projects = {
       "Vitest",
       "Playwright"
     ],
-    "repo": "https://github.com/nitishrudra3510/project-atlas"
+    "repo": "https://github.com/nitishrudra3510/project-atlas",
+    "demo": "https://project-atlas-frontend-sand.vercel.app/companies"
   },
   "sql": {
     "number": "03 — 05",
@@ -81,7 +82,7 @@ const projects = {
     "features": [
       "Assignments with different difficulty levels",
       "Only SELECT queries are accepted",
-      "Each user gets a separate PostgreSQL schema",
+      "Sample tables are set up for each assignment",
       "Hints from the OpenAI API that avoid giving the full answer"
     ],
     "implementation": "The Express backend is split into routes, controllers, and services. PostgreSQL runs the practice queries, and MongoDB stores the assignments.",
